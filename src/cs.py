@@ -6,7 +6,8 @@ def register_cs_handlers(bot: telebot.TeleBot) -> None:
     def handle_start(message: telebot.types.Message) -> None:
         bot.reply_to(
             message,
-            "Halo! Selamat datang di LayananUMKM_MHP_bot.\n"
+            "Selamat datang di layanan informasi Homestay MHP.\n"
+            "Kami menyediakan informasi profil, fasilitas, tarif, lokasi, dan kontak pengelola.\n"
             "Ketik /help untuk melihat daftar perintah.",
         )
 
@@ -14,10 +15,10 @@ def register_cs_handlers(bot: telebot.TeleBot) -> None:
     def handle_help(message: telebot.types.Message) -> None:
         bot.reply_to(
             message,
-            "Daftar perintah:\n"
-            "/start - Sambutan awal\n"
+            "Daftar perintah Homestay MHP:\n"
+            "/start - Menu awal & sambutan\n"
             "/help - Daftar perintah\n"
-            "/info - Fasilitas & tarif Homestay MHP\n"
+            "/info - Profil, fasilitas, lokasi, kontak & tarif\n"
             "/promo - Paket sewa & info deposit",
         )
 
@@ -25,14 +26,18 @@ def register_cs_handlers(bot: telebot.TeleBot) -> None:
     def handle_info(message: telebot.types.Message) -> None:
         bot.reply_to(
             message,
-            "Homestay MHP (penyewaan satu rumah keseluruhan):\n"
-            "- 3 kamar tidur ber-AC\n"
-            "- 2 kamar mandi\n"
-            "- Carport untuk 1 mobil\n"
-            "- Dapur mini & perlengkapan memasak\n"
-            "- Mesin cuci, treadmill, balkon, teras, gazebo\n"
+            "Homestay MHP (rumah/vila 2 lantai, disewakan satu rumah penuh)\n"
+            "- Mulai beroperasi: Mei 2024\n"
+            "- Fasilitas rumah: carport 1 mobil, teras luas, ruang keluarga, mini kitchen, "
+            "mesin cuci, 3 kamar tidur ber-AC, 2 kamar mandi/toilet, balkon luas/tempat jemuran\n"
+            "- Fasilitas tambahan: treadmill, kebun tanaman buah, kolam ikan, gazebo\n"
+            "- Check-in/check-out: fleksibel sesuai kesepakatan pengelola\n"
             "- Tarif: Harian Rp800.000 | Mingguan Rp3.500.000 | Bulanan Rp6.000.000\n"
-            "Catatan: Alamat/Google Maps, kapasitas tamu, kontak WA, dan nominal deposit belum dikonfirmasi.",
+            "- Alamat: Perum Banjar Permai Jl. Gemilang C-VII, Godangan, Banjarnegoro, "
+            "Kec. Mertoyudan, Kab. Magelang, Jawa Tengah 56172\n"
+            "- Google Maps: https://maps.app.goo.gl/Fd8gMSa6cLV6GFdu6\n"
+            "- Pengelola: Ibu Juni SUR (WhatsApp: 0812-2714-4111)\n"
+            "- Catatan: Kapasitas maksimal tamu silakan konfirmasi langsung ke pengelola.",
         )
 
     @bot.message_handler(commands=["promo"])
@@ -43,5 +48,7 @@ def register_cs_handlers(bot: telebot.TeleBot) -> None:
             "- Harian: Rp800.000/hari\n"
             "- Mingguan: Rp3.500.000/minggu\n"
             "- Bulanan: Rp6.000.000/bulan\n"
-            "Pemesanan memakai deposit sebagai komitmen (ketentuan menyusul).",
+            "Pembayaran memakai deposit sebagai tanda jadi/komitmen. "
+            "Konfirmasi pemesanan & detail deposit hubungi Ibu Juni SUR (WA: 0812-2714-4111).",
         )
+        
